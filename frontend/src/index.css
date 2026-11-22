@@ -64,7 +64,7 @@ body {
     @apply font-bold rounded-xl transition-all duration-300;
   }
   .btn--primary {
-    @apply bg-primary-900   sm:text-sm md:text-base lg:text-lg  py-3 px-4  mt-2 text-white shadow-lg shadow-primary-200  hover:bg-primary-800;
+    @apply bg-primary-900   sm:text-sm md:text-base lg:text-lg  py-3 px-4  mt-2 text-white shadow-lg shadow-primary-200  hover:bg-primary-800 rounded-lg;
   }
   .btn--secondary {
     @apply bg-secondary-600 text-secondary-100;

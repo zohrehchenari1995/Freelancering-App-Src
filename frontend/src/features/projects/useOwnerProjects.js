@@ -3,13 +3,12 @@ import {useQuery} from "@tanstack/react-query";
 
 export default function useOwnerProjects() {
   const { data, isLoading } = useQuery({
-    queryKey:["projects"],
+    queryKey:["owner-projects"],
     queryFn: getOwnerProjectsApi,
   });
  
- return {
-    isLoading,
-     projects: data?.data?.projects ?? [],
-  };
+
+const {projects} = data || {};
+return {isLoading , projects}
 }
 

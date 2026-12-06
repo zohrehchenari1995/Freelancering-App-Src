@@ -1,25 +1,25 @@
-import React from 'react'
+import React from "react";
 
-function TextField({label,name,value,onChange,type="tel"}) {
+function TextField({ label, name, type = "text", register, required,validationSchema,errors }) {
   return (
-     <div>
-          <label
-            htmlFor={name}
-            className="block font-bold sm:text-sm md:text-base lg:text-lg mb-2 xl:text-xl"
-          >
-            {label}
-          </label>
-          <input
-            value={value}
-            onChange={onChange}
-            id={name}
-            type={type}
-            className="textFeild__input w-full"
-            autoComplete="off"
-            name={name}
-          />
-        </div>
-  )
+    <div>
+      <label
+        htmlFor={name}
+        className="block font-bold sm:text-sm md:text-base lg:text-lg mb-2 xl:text-xl text-secondary-700"
+      >
+        {label} {required && <span className="text-error">*</span>}
+      </label>
+      <input
+        {...register(name,validationSchema)}
+        id={name}
+        type={type}
+        className="textFeild__input w-full"
+        autoComplete="off"
+        name={name}
+      />
+      { errors && errors[name] && <span className="text-error block text-sm mt-2">{errors[name]?.message}</span>}
+    </div>
+  );
 }
 
-export default TextField
+export default TextField;

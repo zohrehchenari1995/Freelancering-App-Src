@@ -4,6 +4,7 @@ import CheckOTPForm from "./CheckOTPForm";
 import { useMutation } from "@tanstack/react-query";
 import { getOtp } from "../../services/authService";
 import toast from "react-hot-toast";
+import {useForm} from "react-hook-form"
 
 function AuthContainer() {
   // use reactQuery for handle request and delay in change setSetep...
@@ -23,13 +24,12 @@ function AuthContainer() {
   });
 
   // eventhaqndler...
-  const sendOtpHandler = async (e) => {
-    e.preventDefault();
+  const sendOtpHandler = async (data) => {
     try {
-      const data = await mutateAsync({ phoneNumber });
+      const {message} = await mutateAsync(data);
       setStep(2);
 
-      toast.success(data.message);
+      toast.success(message);
     } catch (error) {
       console.log(error?.response?.data?.message);
   
@@ -37,7 +37,9 @@ function AuthContainer() {
     }
   };
   const [step, setStep] = useState(1);
-  const [phoneNumber, setPhoneNumber] = useState("09179506730");
+
+  // for validation form with(react-hook-form)
+  const {register, handleSubmit,getValues} = useForm();
 
   const renderStep = () => {
     switch (step) {
@@ -45,11 +47,8 @@ function AuthContainer() {
         return (
           <SendOTPForm
             setStep={setStep}
-            phoneNumber={phoneNumber}
-            onChange={(e) => {
-              setPhoneNumber(e.target.value);
-            }}
-            onSubmit={sendOtpHandler}
+            register={register}
+            onSubmit={handleSubmit(sendOtpHandler)}
             isSendingOtp={isSendingOtp}
           />
         );
@@ -57,7 +56,7 @@ function AuthContainer() {
       case 2: {
         return (
           <CheckOTPForm
-            phoneNumber={phoneNumber}
+            phoneNumber={getValues("phoneNumber")}
             onBack={() => setStep((s) => s - 1)}
             onResendOtp={sendOtpHandler}
             otpResponse={otpResponse}

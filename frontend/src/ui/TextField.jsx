@@ -10,7 +10,7 @@ function TextField({ label, name, type = "text", register, required,validationSc
         {label} {required && <span className="text-error">*</span>}
       </label>
       <input
-        {...register(name,validationSchema)}
+        {... register(name,validationSchema)}
         id={name}
         type={type}
         className="textFeild__input w-full"

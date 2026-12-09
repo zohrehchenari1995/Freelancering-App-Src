@@ -4,8 +4,9 @@ import { useMutation } from "@tanstack/react-query";
 import { getOtp } from "../../services/authService";
 import toast from "react-hot-toast";
 import Loading from "../../ui/Loading";
+import { useForm } from "react-hook-form";
 
-function SendOTPForm({onSubmit,phoneNumber,onChange,isSendingOtp }) {
+function SendOTPForm({onSubmit,isSendingOtp,register }) {
   // save get phonenumber in usestate hook....(lift to parent-component(Authcontainer.jsx))
 
 
@@ -16,8 +17,7 @@ function SendOTPForm({onSubmit,phoneNumber,onChange,isSendingOtp }) {
         <TextField
           label="شماره موبایل"
           name="phoneNumber"
-          value={phoneNumber}
-          onChange={onChange}
+          register={register}
         />
 
  

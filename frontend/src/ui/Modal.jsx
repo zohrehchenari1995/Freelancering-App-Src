@@ -10,7 +10,7 @@ function Modal({ open, onClose, title, children }) {
       <div
         className="
       backdrop-blur-sm fixed top-0 left-0 w-full h-screen
-      bg-secondary-300 bg-opacity-30 z-50"
+      bg-secondary-300 bg-opacity-30 z-50 overflow-y-auto"
       >
         {/* box */}
         <div

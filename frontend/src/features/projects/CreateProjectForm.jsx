@@ -5,6 +5,7 @@ import TextField from "../../ui/TextField.jsx";
 import RHFSelect from "../../ui/RHFSelect.jsx";
 import {WithContext as ReactTags,SEPARATORS} from "react-tag-input";
 import DatePickerField from "../../ui/DatePickerField.jsx";
+import useCategories from "../../hooks/useCategories.js";
 
 
 
@@ -23,9 +24,11 @@ function CreateProjectForm() {
       ...data,tags
     });
   }
+  
+  // call customhooks useCategories for input category....
+  const {categories} = useCategories();
 
   // handler for handle Tags with(handleAddition and handleDelete)...
-
   const handleAddition= (tag)=>{
     setTags((prevTags)=> [...prevTags , tag]);
   }
@@ -70,7 +73,7 @@ function CreateProjectForm() {
         errors={errors}
       />
     {/* category.... */}
-     <RHFSelect label="دسته بندی" name="category" register={register} required options={[]}
+     <RHFSelect label="دسته بندی" name="category" register={register} required options={categories}
      validationSchema={{
       required:"انتخاب دسته بندی ضروری است"
     }}
